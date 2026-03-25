@@ -1,6 +1,6 @@
 import { Injectable, signal, computed, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable, of, delay, catchError, map, shareReplay, retry, finalize } from 'rxjs';
+import { Observable, of, delay, catchError, map, shareReplay, retry, finalize, forkJoin } from 'rxjs';
 import { Product } from './product.service';
 import { environment } from '@env/environment';
 

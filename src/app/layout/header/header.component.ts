@@ -1,7 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { CommonModule } from '@angular/common'; // Fix: Import CommonModule
 import { ToastService } from '../../core/services/toast.service';
 import { AuthService } from '@core/services/auth.service';
+import { CartService } from '@core/services/cart.service'; // Fix: Import CartService
 
 @Component({
   selector: 'app-header',

@@ -3,12 +3,12 @@ import { Product } from '../../../../core/services/product.service';
 import { ToastService } from '../../../../core/services/toast.service';
 import { CartService } from '../../../../core/services/cart.service';
 
-import { ProductCardComponent } from '@/shared/components/product-card/product-card.component';
+import { ProductCardComponent } from '@shared/components/product-card/product-card.component';
 
 @Component({
   selector: 'app-youngs-favourite',
   standalone: true,
-  imports: [ProductCardComponent],
+  imports: [],
   templateUrl: './youngs-favourite.component.html'
 })
 export class YoungsFavouriteComponent {
