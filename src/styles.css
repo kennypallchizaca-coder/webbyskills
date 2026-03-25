@@ -1,3 +1,24 @@
 /* You can add global styles to this file, and also import other style files */
 
-@import 'tailwindcss';
+@import "tailwindcss";
+@plugin "daisyui";
+
+@theme {
+  --color-brand-kenio: #E6C744;
+  --color-brand-accent: #EBD96B;
+  --color-bg-hero: #F4F6F5;
+  --color-text-primary: #000000;
+  --color-text-secondary: #8E8E8E;
+  --color-text-footer: #7A7A7A;
+  --color-text-muted: #7F7F7F;
+  --color-border-light: #C2C8DA;
+  --font-poppins: "Poppins", sans-serif;
+  --font-roboto: "Roboto", sans-serif;
+  --font-inter: "Inter", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply text-text-primary font-poppins bg-white;
+  }
+}

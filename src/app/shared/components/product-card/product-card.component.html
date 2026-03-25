@@ -1,0 +1,42 @@
+<div class="group cursor-pointer">
+  <!-- Image Container -->
+  <div class="relative aspect-[4/5] overflow-hidden rounded-[40px] mb-7 bg-gray-50">
+    <img [src]="product.imageUrl" [alt]="product.name" 
+         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+    
+    <!-- Hover Overlay for Add to Cart -->
+    <div class="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+      <button (click)="onAddToCart($event)" 
+              class="bg-brand-kenio text-black px-8 py-3 rounded-full font-black text-[16px] uppercase shadow-2xl transform translate-y-8 group-hover:translate-y-0 transition-all duration-300 hover:bg-black hover:text-white">
+        Añadir al carrito
+      </button>
+    </div>
+
+    <!-- Badge from backend -->
+    @if (product.badge) {
+      <div class="absolute top-6 right-6 bg-brand-kenio text-black font-black uppercase text-[12px] px-4 py-2 rounded-lg shadow-sm">
+        {{ product.badge }}
+      </div>
+    }
+  </div>
+
+  <!-- Info Section (Matches Frame 10 in Figma) -->
+  <div class="flex justify-between items-center px-2 mt-3">
+    <div class="flex flex-col gap-0">
+      <h3 class="text-[20px] md:text-[24px] font-black uppercase tracking-tighter text-black leading-[1.1] truncate max-w-[240px]">
+        {{ product.name }}
+      </h3>
+      <div class="flex items-center gap-3 mt-1">
+        <span class="text-[15px] md:text-[17px] text-gray-500 font-medium tracking-tight">Explore Now!</span>
+        <span class="text-[18px] md:text-[22px] font-black text-black ml-auto">{{ formatPrice(product.price) }}</span>
+      </div>
+    </div>
+    
+    <!-- Arrow Icon (Matches Vector 2:240) -->
+    <div class="text-black transform group-hover:translate-x-1.5 transition-transform duration-300 ml-3">
+      <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 16H27M27 16L19 8M27 16L19 24"/>
+      </svg>
+    </div>
+  </div>
+</div>

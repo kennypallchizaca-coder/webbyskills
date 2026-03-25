@@ -1,0 +1,111 @@
+<main class="max-w-275 mx-auto px-4 md:px-10 py-12">
+
+  <h1 class="font-black text-[48px] uppercase mb-2">CARRITO</h1>
+
+  <!-- Loading State -->
+  @if (isLoading()) {
+    <div class="flex flex-col items-center justify-center py-20 text-gray-400">
+      <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-black mb-4"></div>
+      <p>Cargando tu carrito...</p>
+    </div>
+  } 
+
+  <!-- Error State -->
+  @else if (hasError()) {
+    <div class="bg-red-50 border border-red-100 text-red-700 px-6 py-8 rounded-xl text-center mb-8">
+      <p class="font-bold text-lg mb-2">Ups, algo salió mal</p>
+      <p class="mb-4">{{ hasError() }}</p>
+      <button (click)="retryLoad()" class="bg-red-100 hover:bg-red-200 text-red-800 font-semibold py-2 px-6 rounded-lg transition-colors">
+        Reintentar
+      </button>
+    </div>
+  }
+
+  @else {
+    <p class="text-gray-500 text-[18px] mb-10">{{ cartService.count() }} {{ cartService.count() === 1 ? 'producto' : 'productos' }}</p>
+
+    @if (cartService.items().length > 0) {
+    <div class="flex flex-col lg:flex-row gap-10">
+
+      <!-- Items list -->
+      <div class="flex-1 flex flex-col gap-4">
+        @for (item of cartService.items(); track item.id) {
+          <div class="flex gap-4 bg-white border border-gray-100 rounded-2xl p-4 shadow-sm items-center">
+            <!-- Image -->
+            <div class="w-24 h-24 bg-gray-50 rounded-xl overflow-hidden shrink-0">
+              <img [src]="item.imageUrl" [alt]="item.name" class="w-full h-full object-contain p-1" />
+            </div>
+
+            <!-- Info -->
+            <div class="flex-1 min-w-0">
+              <h3 class="font-semibold text-[18px] leading-tight truncate">{{ item.name }}</h3>
+              <p class="text-gray-500 text-[15px] mt-1">{{ formatPrice(item.price) }} c/u</p>
+            </div>
+
+            <!-- Quantity controls -->
+            <div class="flex items-center gap-2 border border-gray-200 rounded-xl px-3 py-1">
+              <button (click)="decreaseQuantity(item)"
+                class="w-7 h-7 flex items-center justify-center text-xl font-light hover:bg-gray-100 rounded-lg transition-colors">−</button>
+              <span class="font-bold text-[16px] min-w-5 text-center">{{ item.quantity }}</span>
+              <button (click)="increaseQuantity(item)"
+                class="w-7 h-7 flex items-center justify-center text-xl font-light hover:bg-gray-100 rounded-lg transition-colors">+</button>
+            </div>
+
+            <!-- Subtotal -->
+            <div class="text-right ml-2 min-w-22.5">
+              <p class="font-black text-[18px]">{{ formatPrice(item.price * item.quantity) }}</p>
+            </div>
+
+            <!-- Remove -->
+            <button (click)="removeItem(item.id)" class="ml-2 text-gray-400 hover:text-red-500 transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+        }
+      </div>
+
+      <!-- Order summary -->
+      <div class="w-full lg:w-80 shrink-0">
+        <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100 sticky top-24">
+          <h2 class="font-black text-[22px] mb-6">RESUMEN</h2>
+          <div class="flex justify-between text-[16px] text-gray-600 mb-2">
+            <span>Subtotal</span>
+            <span>{{ formatPrice(cartService.total()) }}</span>
+          </div>
+          <div class="flex justify-between text-[16px] text-gray-600 mb-2">
+            <span>Envío</span>
+            <span class="text-green-600 font-medium">GRATIS</span>
+          </div>
+          <hr class="my-4 border-gray-200" />
+          <div class="flex justify-between font-black text-[22px] mb-6">
+            <span>TOTAL</span>
+            <span>{{ formatPrice(cartService.total()) }}</span>
+          </div>
+          <button (click)="checkout()"
+            class="w-full bg-black text-white py-4 rounded-xl font-bold text-[18px] hover:bg-gray-800 transition-colors">
+            FINALIZAR PEDIDO
+          </button>
+          <a routerLink="/catalogo"
+            class="block text-center mt-4 text-[15px] text-gray-500 hover:text-black transition-colors">
+            ← Seguir comprando
+          </a>
+        </div>
+      </div>
+    </div>
+  } @else {
+      <!-- Empty cart -->
+      <div class="flex flex-col items-center justify-center py-24 text-center">
+        <svg class="w-20 h-20 text-gray-200 mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+        </svg>
+        <h2 class="text-[28px] font-bold text-gray-300 mb-2">Tu carrito está vacío</h2>
+        <p class="text-gray-400 text-[16px] mb-8">Descubre nuestra colección oversize</p>
+        <a routerLink="/catalogo"
+          class="bg-black text-white px-8 py-4 rounded-xl font-semibold text-[18px] hover:bg-gray-800 transition-colors">
+          VER CATÁLOGO
+        </a>
+      </div>
+    }
+</main>

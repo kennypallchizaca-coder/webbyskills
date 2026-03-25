@@ -1,0 +1,66 @@
+<main class="max-w-360 mx-auto px-4 md:px-10 py-16">
+
+  <!-- Page header -->
+  <div class="mb-14">
+    <h1 class="font-black text-[42px] md:text-[56px] lg:text-[64px] uppercase leading-none tracking-tighter text-black">
+      CATÁLOGO <br class="md:hidden"/> <span class="bg-brand-kenio px-3 inline-block transform -rotate-2 -ml-1 text-white">COMPLETO</span>
+    </h1>
+  </div>
+ 
+  <!-- Filters bar -->
+  <div class="flex flex-col lg:flex-row gap-6 mb-12 items-start lg:items-center justify-between">
+    <!-- Category Filter -->
+    <div class="flex gap-3 flex-wrap">
+      @for (cat of [['all','Todos'],['new','Nueva Colección'],['accessories','Accesorios'],['bags','Bolsos'],['watches','Relojes']]; track cat[0]) {
+        <button
+          (click)="selectedCategory.set(cat[0])"
+          [class]="selectedCategory() === cat[0]
+            ? 'bg-black text-white px-6 py-2.5 rounded-full text-[15px] md:text-[16px] font-black uppercase shadow-lg'
+            : 'bg-gray-100 text-gray-500 px-6 py-2.5 rounded-full text-[15px] md:text-[16px] font-bold uppercase hover:bg-gray-200 transition-all'">
+          {{ cat[1] }}
+        </button>
+      }
+    </div>
+ 
+    <!-- Right actions: Search + Sort -->
+    <div class="flex flex-col md:flex-row gap-4 w-full lg:w-auto">
+      <div class="relative w-full md:w-72">
+        <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input
+          type="text"
+          placeholder="Buscar producto..."
+          [value]="searchTerm()"
+          (input)="updateSearch($any($event.target).value)"
+          class="w-full pl-11 pr-5 py-3.5 bg-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-brand-kenio transition-all text-base"
+        />
+      </div>
+
+      <select
+        [value]="sortBy()"
+        (change)="updateSort($any($event.target).value)"
+        class="bg-gray-100 px-5 py-3.5 rounded-xl text-[16px] font-bold outline-none cursor-pointer hover:bg-gray-200 transition-all">
+        <option value="featured">Destacados</option>
+        <option value="price-asc">€ Menor</option>
+        <option value="price-desc">€ Mayor</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Products Grid -->
+  @if (filteredProducts().length > 0) {
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+      @for (product of filteredProducts(); track product.id) {
+        <app-product-card [product]="product" (onAdd)="addToCart($event)" />
+      }
+    </div>
+  } @else {
+    <div class="flex flex-col items-center justify-center py-24 text-center">
+      <svg class="w-16 h-16 text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+      </svg>
+      <p class="text-[24px] font-medium text-gray-400">No encontramos productos</p>
+      <button (click)="searchTerm.set(''); selectedCategory.set('all')"
+        class="mt-4 text-black underline text-[16px]">Limpiar filtros</button>
+    </div>
+  }
+</main>

@@ -1,0 +1,81 @@
+<footer class="w-full mt-24">
+  <!-- Community Banner (Figma 2:223) -->
+  <div class="bg-brand-kenio py-24 md:py-32 flex flex-col items-center justify-center text-center px-4 relative overflow-hidden">
+    <!-- Decorative Stars from Figma -->
+    <svg class="absolute top-10 left-[10%] w-12 h-12 text-white/30" viewBox="0 0 58 56" fill="currentColor"><path d="M29 0L35.5 21.5L58 28L35.5 34.5L29 56L22.5 34.5L0 28L22.5 21.5L29 0Z"/></svg>
+    <svg class="absolute bottom-10 right-[15%] w-16 h-16 text-white/30" viewBox="0 0 58 56" fill="currentColor"><path d="M29 0L35.5 21.5L58 28L35.5 34.5L29 56L22.5 34.5L0 28L22.5 21.5L29 0Z"/></svg>
+    
+    <h2 class="font-black text-white text-[32px] md:text-[42px] lg:text-[48px] leading-[1] max-w-[800px] mb-6 uppercase tracking-tighter">
+      ÚNETE A NUESTRA COMUNIDAD <br class="hidden md:block"/> Y OBTÉN PROMOS MENSUALES
+    </h2>
+    <p class="text-white text-[18px] md:text-[22px] mb-10 font-medium max-w-[600px] tracking-tight">
+      Escribe tu correo a continuación y sé parte de la generación joven y salvaje.
+    </p>
+    <form [formGroup]="subscribeForm" (ngSubmit)="onSubmit()" class="flex flex-col sm:flex-row items-center bg-white p-2 rounded-2xl w-full max-w-[500px] shadow-2xl z-10">
+      <input 
+        type="email" 
+        formControlName="email"
+        placeholder="Añade tu correo aquí..."
+        class="flex-grow p-4 outline-none text-black text-[16px] md:text-[18px] rounded-xl w-full placeholder:text-gray-300 font-medium"
+      />
+      <button 
+        type="submit" 
+        [disabled]="subscribeForm.invalid"
+        class="bg-black text-white px-8 py-3.5 rounded-xl font-black text-[18px] md:text-[20px] mt-4 sm:mt-0 sm:ml-2 transition-all transform hover:scale-105 active:scale-95 disabled:opacity-50">
+        ENVIAR
+      </button>
+    </form>
+  </div>
+
+  <!-- Links Footer -->
+  <div class="bg-black text-white py-24 px-10 md:px-20">
+    <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 lg:gap-40">
+      
+      <!-- Brand & Info -->
+      <div class="max-w-[450px]">
+        <h3 class="font-black text-[48px] tracking-widest mb-8">KEN.IO</h3>
+        <p class="text-gray-400 text-[24px] font-medium leading-[1.6] mb-10">
+          Completa tu estilo con nuestra selección de prendas increíbles.
+        </p>
+        <div class="flex gap-5">
+          <!-- Social Icons - Styled as Figma squircle/rounded boxes -->
+          <a href="#" class="w-14 h-14 bg-brand-kenio rounded-2xl flex items-center justify-center text-black hover:bg-white transition-all transform hover:-translate-y-1">
+            <svg class="w-7 h-7 fill-current" viewBox="0 0 320 512"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg>
+          </a>
+          <a href="#" class="w-14 h-14 bg-brand-kenio rounded-2xl flex items-center justify-center text-black hover:bg-white transition-all transform hover:-translate-y-1">
+            <svg class="w-7 h-7 fill-current" viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8z"/></svg>
+          </a>
+          <a href="#" class="w-14 h-14 bg-brand-kenio rounded-2xl flex items-center justify-center text-black hover:bg-white transition-all transform hover:-translate-y-1">
+            <svg class="w-7 h-7 fill-current" viewBox="0 0 512 512"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zm-24.4 371.8h39.1L151.1 88h-42L364.8 419.8z"/></svg>
+          </a>
+          <a href="#" class="w-14 h-14 bg-brand-kenio rounded-2xl flex items-center justify-center text-black hover:bg-white transition-all transform hover:-translate-y-1">
+            <span class="font-black text-[24px]">in</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Links Grid -->
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-10 md:gap-16 text-[22px]">
+        <div class="flex flex-col gap-6 text-gray-400">
+          <h4 class="text-white font-black uppercase mb-2">Compañía</h4>
+          <a href="#" class="hover:text-brand-kenio transition-colors">Acerca de</a>
+          <a href="#" class="hover:text-brand-kenio transition-colors">Contáctanos</a>
+          <a href="#" class="hover:text-brand-kenio transition-colors">Soporte</a>
+          <a href="#" class="hover:text-brand-kenio transition-colors">Carreras</a>
+        </div>
+        <div class="flex flex-col gap-6 text-gray-400">
+          <h4 class="text-white font-black uppercase mb-2">Enlaces Rápidos</h4>
+          <a href="#" class="hover:text-brand-kenio transition-colors">Ubicación</a>
+          <a href="#" class="hover:text-brand-kenio transition-colors">Rastreo</a>
+          <a href="#" class="hover:text-brand-kenio transition-colors">Guía de tallas</a>
+          <a href="#" class="hover:text-brand-kenio transition-colors">FAQs</a>
+        </div>
+        <div class="flex flex-col gap-6 text-gray-400">
+          <h4 class="text-white font-black uppercase mb-2">Legal</h4>
+          <a href="#" class="hover:text-brand-kenio transition-colors">Términos</a>
+          <a href="#" class="hover:text-brand-kenio transition-colors">Privacidad</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

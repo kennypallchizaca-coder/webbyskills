@@ -1,0 +1,15 @@
+<section class="max-w-[1440px] mx-auto px-4 md:px-10 mt-32">
+  <div class="mb-14">
+    <h2 class="font-black text-[36px] md:text-[42px] lg:text-[48px] uppercase tracking-tighter relative inline-block text-black">
+      NUEVAS LLEGADAS
+      <!-- Decorative Squiggle from Figma (Vector 8) -->
+      <span class="absolute -bottom-1 -right-3 w-[140px] h-[25px] bg-brand-kenio -z-10 rounded-full rotate-[-2deg] opacity-90"></span>
+    </h2>
+  </div>
+  
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+    @for (product of products(); track product.id) {
+      <app-product-card [product]="product" (onAdd)="addToCart($event)" />
+    }
+  </div>
+</section>

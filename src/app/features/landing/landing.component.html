@@ -1,0 +1,16 @@
+<div class="w-full">
+  <app-hero></app-hero>
+  <app-brands></app-brands>
+  
+  @if (newArrivals$ | async; as arrivals) {
+    <app-new-arrivals [products]="arrivals"></app-new-arrivals>
+  }
+  
+  <app-sale-banner></app-sale-banner>
+  
+  @if (favouriteProducts$ | async; as favourites) {
+    <app-youngs-favourite [products]="favourites"></app-youngs-favourite>
+  }
+
+  <app-download></app-download>
+</div>

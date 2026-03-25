@@ -1,0 +1,75 @@
+<div class="flex min-h-[80vh] items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-gray-50">
+  <div class="w-full max-w-md space-y-8 bg-white p-10 rounded-2xl shadow-sm border border-gray-100">
+    <div>
+      <h2 class="mt-6 text-center text-3xl font-black uppercase tracking-tight text-gray-900">
+        Inicia Sesión
+      </h2>
+      <p class="mt-2 text-center text-sm text-gray-600">
+        O 
+        <a routerLink="/" class="font-medium text-black underline hover:text-gray-800">
+          regresa al catálogo
+        </a>
+      </p>
+    </div>
+
+    <!-- Global Error Message -->
+    @if (errorMessage()) {
+      <div class="bg-red-50 text-red-700 p-4 rounded-lg text-sm mb-4 border border-red-100">
+        {{ errorMessage() }}
+      </div>
+    }
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="mt-8 space-y-6">
+      <div class="space-y-4 rounded-md shadow-sm">
+        
+        <!-- Email Field -->
+        <div>
+          <label for="email" class="sr-only">Correo electrónico</label>
+          <input id="email" type="email" formControlName="email"
+            class="relative block w-full rounded-xl border-0 py-3 px-4 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:z-10 focus:ring-2 focus:ring-inset focus:ring-black sm:text-sm sm:leading-6"
+            [class.ring-red-500]="email.invalid && email.touched"
+            placeholder="Correo electrónico">
+          
+          @if (email.invalid && email.touched) {
+            <p class="mt-1 text-xs text-red-500 pl-1">
+              @if (email.errors?.['required']) { El correo es obligatorio }
+              @if (email.errors?.['email']) { Ingresa un correo válido }
+            </p>
+          }
+        </div>
+
+        <!-- Password Field -->
+        <div>
+          <label for="password" class="sr-only">Contraseña</label>
+          <input id="password" type="password" formControlName="password"
+            class="relative block w-full rounded-xl border-0 py-3 px-4 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:z-10 focus:ring-2 focus:ring-inset focus:ring-black sm:text-sm sm:leading-6"
+            [class.ring-red-500]="password.invalid && password.touched"
+            placeholder="Contraseña">
+
+          @if (password.invalid && password.touched) {
+            <p class="mt-1 text-xs text-red-500 pl-1">
+              @if (password.errors?.['required']) { La contraseña es obligatoria }
+              @if (password.errors?.['minlength']) { Mínimo 6 caracteres }
+            </p>
+          }
+        </div>
+      </div>
+
+      <div>
+        <button type="submit" [disabled]="isLoading()"
+          class="group relative flex w-full justify-center rounded-xl bg-black px-3 py-3 text-sm font-semibold text-white hover:bg-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black disabled:opacity-70 disabled:cursor-not-allowed transition-all">
+          
+          @if (isLoading()) {
+            <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            Iniciando...
+          } @else {
+            INICIAR SESIÓN
+          }
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

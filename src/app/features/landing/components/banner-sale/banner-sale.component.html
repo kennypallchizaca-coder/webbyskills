@@ -1,0 +1,40 @@
+<section class="max-w-[1920px] mx-auto mt-32 bg-brand-kenio flex flex-col md:flex-row items-stretch relative overflow-hidden h-auto md:h-[600px] lg:h-[800px]">
+  <!-- Image side (Left in Figma) -->
+  <div class="w-full md:w-1/2 relative z-10 p-4 md:p-0">
+    <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=800&h=800&fit=crop" alt="Payday Sale" class="w-full h-full object-cover lg:object-contain" />
+    
+    <!-- Figma Stars -->
+    <svg class="absolute top-[10%] left-[10%] w-12 h-12 text-white/40" viewBox="0 0 58 56" fill="currentColor"><path d="M29 0L35.5 21.5L58 28L35.5 34.5L29 56L22.5 34.5L0 28L22.5 21.5L29 0Z"/></svg>
+    <svg class="absolute bottom-[10%] right-[10%] w-12 h-12 text-white/40" viewBox="0 0 58 56" fill="currentColor"><path d="M29 0L35.5 21.5L58 28L35.5 34.5L29 56L22.5 34.5L0 28L22.5 21.5L29 0Z"/></svg>
+  </div>
+
+  <!-- Text side (Right in Figma) -->
+  <div class="w-full md:w-1/2 flex flex-col justify-center py-16 px-8 md:px-16 z-10 bg-white md:bg-transparent">
+    <div class="mb-8 relative">
+      <h2 class="font-black text-[45px] md:text-[60px] lg:text-[75px] leading-[0.95] uppercase italic text-black relative">
+        <div class="relative inline-block mb-1">
+          <span class="absolute inset-0 bg-white transform -rotate-1 -z-10 scale-110"></span>
+          <span class="relative px-2">OFERTAS</span>
+        </div>
+        <br/>
+        <div class="relative inline-block">
+          <span class="absolute inset-0 bg-white transform -rotate-1 -z-10 scale-110 shadow-sm"></span>
+          <span class="relative px-2">PAYDAY AHORA</span>
+        </div>
+      </h2>
+    </div>
+    
+    <p class="text-[18px] md:text-[22px] font-medium leading-[1.5] max-w-[450px] text-black/80 mb-6 font-poppins">
+      Gasta un mínimo de $100 y obtén un código de cupón de 30% de descuento para tu próxima compra.
+    </p>
+    
+    <div class="mb-10 font-poppins">
+      <p class="text-[20px] md:text-[22px] font-black text-black">1 de Junio - 10 de Junio 2021</p>
+      <p class="text-[16px] text-black/60">*Aplican Términos y Condiciones</p>
+    </div>
+    
+    <button (click)="shopSale()" class="bg-black text-white px-10 py-4 rounded-xl text-[18px] md:text-[22px] font-black uppercase hover:bg-gray-800 transition-all shadow-xl w-fit">
+      COMPRAR AHORA
+    </button>
+  </div>
+</section>
